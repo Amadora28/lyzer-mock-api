@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<title>Simulação Magento + Integração + Lyzer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Simulação com responsabilidades separadas</h1>
+    <p>
+      Esta simulação mostra claramente três zonas:
+    </p>
+    <div class="architecture">
+      <div class="box">
+        <h2>1. Loja Magento</h2>
+        <p>Cria a encomenda e contém os dados comerciais.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="box">
+        <h2>2. Módulo de Integração</h2>
+        <p>Transforma a encomenda num payload Lyzer e chama a API.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="box">
+        <h2>3. Lyzer</h2>
+        <p>Cria referência logística, transportadora, tracking e estado.</p>
+      </div>
+    </div>
+    <form id="orderForm">
+      <h2>Dados da encomenda Magento simulada</h2>
+      <div class="grid">
+        <div>
+          <label>Número da encomenda Magento</label>
+          <input name="magento_increment_id" value="000000123" />
+        </div>
+        <div>
+          <label>ID interno da encomenda</label>
+          <input name="magento_order_id" value="123" />
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <label>Nome do cliente</label>
+          <input name="customer_name" value="Cliente Teste" />
+        </div>
+        <div>
+          <label>Email do cliente</label>
+          <input name="customer_email" value="cliente@example.com" />
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <label>SKU do produto</label>
+          <input name="sku" value="ABC123" />
+        </div>
+        <div>
+          <label>Nome do produto</label>
+          <input name="product_name" value="Produto Teste" />
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <label>Quantidade</label>
+          <input name="qty" type="number" value="1" />
+        </div>
+        <div>
+          <label>Preço</label>
+          <input name="price" type="number" step="0.01" value="10.50" />
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <label>País de entrega</label>
+          <select name="country_id">
+            <option value="PT">Portugal</option>
+            <option value="ES">Espanha</option>
+            <option value="FR">França</option>
+            <option value="DE">Alemanha</option>
+            <option value="IT">Itália</option>
+            <option value="US">Estados Unidos</option>
+          </select>
+        </div>
+        <div>
+          <label>Moeda</label>
+          <input name="currency" value="EUR" />
+        </div>
+      </div>
+      <button type="submit">Simular envio para Lyzer</button>
+    </form>
+    <div id="result" class="result"></div>
+<h2>1. Encomenda Magento simulada</h2>
+<pre id="magentoOrderOutput">Ainda não foi criada.</pre>
+<h2>2. Payload criado pelo módulo de integração</h2>
+<pre id="payloadOutput">Ainda não foi criado.</pre>
+<h2>3. Resposta da Lyzer simulada</h2>
+<pre id="lyzerOutput">Ainda não foi recebida.</pre>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
