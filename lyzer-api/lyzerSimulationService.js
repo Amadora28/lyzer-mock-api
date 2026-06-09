@@ -30,7 +30,8 @@ function createLyzerOrder(payload) {
   const lyzerOrderId = `LYZ-${incrementId}`;
   const country = payload.shipping_address?.country_id || 'PT';
   const logistics = chooseCarrier(country);
-  const baseUrl = process.env.APP_BASE_URL || `http://localhost:${process.env.PORT || 3000}`;
+  const baseUrl = process.env.APP_BASE_URL || `http://127.0.0.1:${process.env.PORT || 3000}`;
+  tracking_url: `${baseUrl}/lyzer/tracking/${lyzerOrderId}`
   return {
     success: true,
     mode: 'simulation',

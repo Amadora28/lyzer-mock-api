@@ -24,6 +24,7 @@ console.log('[INTEGRATION MODULE] Received request from fake Magento store');
      */
 const baseUrl = process.env.APP_BASE_URL || `http://127.0.0.1:${process.env.PORT || 3000}`;
 
+const baseUrl = process.env.APP_BASE_URL || `http://127.0.0.1:${process.env.PORT || 3000}`;
 const lyzerResponse = await fetch(`${baseUrl}/lyzer/orders`, {
   method: 'POST',
   headers: {
